@@ -141,8 +141,9 @@ flowchart LR
 |---|---|---|
 | [`condor-apps`](https://github.com/proyecto-condor/condor-apps) | Apps móviles para Android e iOS |  |
 | [`condor-desktop`](https://github.com/proyecto-condor/condor-desktop) | App de escritorio para Windows, macOS y Linux | 📍 **estás aquí** |
+| [`condor-web`](https://github.com/proyecto-condor/condor-web) | Sitio web: descargas, buscador de sitios fraudulentos, reportes y empresas |  |
 | [`condor-backend`](https://github.com/proyecto-condor/condor-backend) | Ingesta, analizador IA, API y sistema de denuncias |  |
-| `condor-datos` | La base abierta de amenazas | _próximamente_ |
+| [`condor-datos`](https://github.com/proyecto-condor/condor-datos) | La base abierta de amenazas: cada sitio con empresa, fecha y fuente |  |
 
 <a id="hoja-de-ruta"></a>
 
@@ -151,7 +152,7 @@ flowchart LR
 - [ ] **Etapa 0 · Cimientos.** Especificación técnica, organización en GitHub, repositorios, reglas e issues asignados.
 - [ ] **Etapa 1 · Ingesta.** Detectar dominios recién registrados que suplantan marcas y guardarlos en un repositorio central.
 - [ ] **Etapa 2 · Analizador IA.** Visitar cada sitio sospechoso y decidir, con evidencia, si es fraude o malware.
-- [ ] **Etapa 3 · Escudo.** Apps para Android, iOS y computador que bloquean en segundo plano.
+- [ ] **Etapa 3 · Escudo.** Apps para Android, iOS y computador que bloquean en segundo plano, y un sitio para descargarlas y consultar enlaces.
 - [ ] **Etapa 4 · Denuncias.** Reportes automáticos a marcas, proveedores y autoridades, y una suscripción pública para que cualquier empresa reciba las alertas de su marca.
 - [ ] **Etapa 5 · Aliados.** Empresas, proveedores de internet y entidades que integran la base abierta.
 
@@ -160,7 +161,7 @@ flowchart LR
 ## 🙌 Súmate
 
 - **🧑‍💻 Programa.** Toma un issue con la etiqueta `bienvenida` y lee las [reglas del proyecto](CONTRIBUTING.md).
-- **🔎 Reporta un sitio falso.** Abre un issue con la URL desactivada: `hxxps://sitio-falso[.]com`.
+- **🔎 Reporta un sitio falso.** Abre un issue en [`condor-datos`](https://github.com/proyecto-condor/condor-datos/issues/new/choose) con la URL desactivada: `hxxps://sitio-falso[.]com`.
 - **🏢 ¿Tu empresa es suplantada?** Pronto podrás suscribirte para recibir las alertas de tu marca. Mientras tanto, abre un issue y te contactamos.
 - **📢 Difunde.** Cuéntale a alguien. La próxima víctima puede ser de tu familia.
 

@@ -104,6 +104,7 @@ Cómo manejamos URLs y archivos maliciosos, en issues, PRs, pruebas y la base de
 - **Nunca subas binarios de malware** al repositorio ni como adjunto. Solo su hash `SHA-256`.
 - Cada entrada de la base lleva: dominio o URL, tipo (`phishing` / `malware`), marca suplantada, fuente, fecha de detección y evidencia (captura, hash o registro).
 - ¿Un sitio legítimo quedó bloqueado? Abre un issue con la etiqueta `falso-positivo`. Tiene prioridad sobre todo lo demás.
+- La base de amenazas vive en [`condor-datos`](https://github.com/proyecto-condor/condor-datos): esquema, casos y cómo aportar uno nuevo.
 
 ---
 
