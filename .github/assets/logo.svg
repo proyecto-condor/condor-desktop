@@ -1,68 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120" role="img" aria-labelledby="t">
   <title id="t">Proyecto Cóndor</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1A1446"/>
-      <stop offset="0.55" stop-color="#2B1466"/>
-      <stop offset="1" stop-color="#0A0B24"/>
+    <linearGradient id="tileBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2b2e"/><stop offset="1" stop-color="#151517"/>
     </linearGradient>
-    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#FFB547" stop-opacity="0.55"/>
-      <stop offset="0.45" stop-color="#FF6A3D" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#FF3D7F" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bird" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFE29A"/>
-      <stop offset="0.5" stop-color="#FFB547"/>
-      <stop offset="1" stop-color="#FF6A3D"/>
+    <linearGradient id="hi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F59792"/><stop offset="1" stop-color="#E4484A"/>
     </linearGradient>
-    <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3A2A8C"/>
-      <stop offset="1" stop-color="#140F3A"/>
+    <linearGradient id="lo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9524F"/><stop offset="1" stop-color="#C21F26"/>
     </linearGradient>
-    <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#241A63"/>
-      <stop offset="1" stop-color="#0A0B24"/>
+    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B8232A"/><stop offset="1" stop-color="#8E151B"/>
     </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="clip"><rect width="512" height="512" rx="116"/></clipPath>
-    <!-- ala derecha; la izquierda es su espejo -->
-    <path id="wing" d="M268 236
-      C 318 198, 382 176, 470 168
-      L 438 190 L 462 192 L 426 210 L 448 214 L 410 228 L 428 236 L 386 244
-      C 340 252, 300 266, 270 290 Z"/>
   </defs>
-
-  <g clip-path="url(#clip)">
-    <rect width="512" height="512" fill="url(#bg)"/>
-    <circle cx="256" cy="258" r="210" fill="url(#sun)"/>
-    <circle cx="256" cy="258" r="118" fill="none" stroke="#FFB547" stroke-opacity="0.18" stroke-width="2"/>
-
-    <!-- Andes -->
-    <path d="M0 420 L96 352 L150 392 L232 318 L300 380 L360 336 L512 430 L512 512 L0 512 Z" fill="url(#mtn1)"/>
-    <path d="M232 318 L252 336 L240 334 L226 348 L216 334 Z" fill="#FFFFFF" fill-opacity="0.35"/>
-    <path d="M0 470 L120 410 L210 452 L330 402 L430 448 L512 424 L512 512 L0 512 Z" fill="url(#mtn2)"/>
-
-    <!-- Cóndor -->
-    <g fill="url(#bird)">
-      <use href="#wing"/>
-      <use href="#wing" transform="translate(512 0) scale(-1 1)"/>
-      <!-- plumas internas (profundidad) -->
-      <path d="M268 244 C 322 214, 372 200, 424 196 C 372 216, 322 240, 274 274 Z" fill="#E8552F" fill-opacity="0.45"/>
-      <path d="M244 244 C 190 214, 140 200, 88 196 C 140 216, 190 240, 238 274 Z" fill="#E8552F" fill-opacity="0.45"/>
-      <!-- cuerpo y cola -->
-      <path d="M256 212 C 276 220, 282 254, 275 284 L 290 304 L 256 296 L 222 304 L 237 284 C 230 254, 236 220, 256 212 Z"/>
-      <!-- cabeza y pico -->
-      <circle cx="256" cy="196" r="13"/>
-      <path d="M263 190 C 274 190, 280 197, 276 207 L 268 200 L 263 202 Z"/>
-    </g>
-    <!-- collar blanco del cóndor -->
-    <ellipse cx="256" cy="212" rx="20" ry="7.5" fill="#FFFFFF"/>
-
-    <!-- brillo superior -->
-    <rect x="0" y="0" width="512" height="512" rx="116" fill="none" stroke="url(#rim)" stroke-width="6"/>
-  </g>
+  <rect x="1" y="1" width="118" height="118" rx="28" fill="url(#tileBg)" stroke="#FFFFFF" stroke-opacity=".09"/>
+  <path d="M40 34 Q48 24 58 30 Q62 24 66 32 L60 36 Z" fill="url(#deep)"/>
+  <circle cx="54" cy="52" r="20" fill="url(#hi)"/>
+  <path d="M68 40 L86 46 Q96 50 94 62 Q93 66 90 66 Q90 58 84 57 L70 60 Z" fill="url(#lo)"/>
+  <circle cx="60" cy="46" r="3.4" fill="#18181a"/>
+  <rect x="32" y="76" width="48" height="12" rx="6" fill="#F4E9E6"/>
 </svg>

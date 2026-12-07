@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-FFB547?style=flat-square">
-  <img alt="Estado: en diseño" src="https://img.shields.io/badge/estado-en%20dise%C3%B1o-7C5CFF?style=flat-square">
-  <img alt="Colombia y Ecuador" src="https://img.shields.io/badge/inicio-Colombia%20%C2%B7%20Ecuador-FF6A3D?style=flat-square">
-  <img alt="Hecho en Rust" src="https://img.shields.io/badge/hecho%20en-Rust-1A1446?style=flat-square&logo=rust">
+  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-E4484A?style=flat-square">
+  <img alt="Estado: en diseño" src="https://img.shields.io/badge/estado-en%20dise%C3%B1o-2B2B2E?style=flat-square">
+  <img alt="Colombia y Ecuador" src="https://img.shields.io/badge/inicio-Colombia%20%C2%B7%20Ecuador-F59792?style=flat-square">
+  <img alt="Hecho en Rust" src="https://img.shields.io/badge/hecho%20en-Rust-18181A?style=flat-square&logo=rust">
   <img alt="PRs bienvenidos" src="https://img.shields.io/badge/PRs-bienvenidos-2EA043?style=flat-square">
 </p>
 
