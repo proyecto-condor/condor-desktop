@@ -43,6 +43,8 @@ La app de Cóndor para **computadores**: Windows, macOS y Linux.
 | **Experiencia** | Se instala una vez y arranca con el sistema. Sin ventanas, sin cuentas, sin avisos innecesarios. |
 | **Meta** | Consumo mínimo de memoria y CPU, también en equipos viejos. |
 
+📚 **Documentación:** [arquitectura](docs/architecture.md) · [spec del primer alcance](docs/specs/) · [decisiones (ADR)](docs/adr/) · [reglas de código](CLAUDE.md)
+
 <a id="por-que"></a>
 
 ## 🦅 Por qué existe

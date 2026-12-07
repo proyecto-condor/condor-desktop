@@ -37,16 +37,16 @@ Gracias por sumarte a **Proyecto Cóndor**. Somos un grupo de personas construye
 | `refactor/` | Cambios internos sin cambiar comportamiento |
 | `chore/` | Dependencias, CI, configuración |
 
-Ejemplo: `feat/12-filtro-dns-android`
+Ejemplo: `feat/12-android-dns-filter`
 
 ### 3. Commits
 
-Formato [Conventional Commits](https://www.conventionalcommits.org/es/), en español y en imperativo:
+Formato [Conventional Commits](https://www.conventionalcommits.org/es/), en inglés y en imperativo:
 
 ```
-feat: agrega filtro DNS local en Android
-fix: evita bloqueo de subdominios legítimos
-docs: explica el flujo de denuncias
+feat: add local DNS filter on Android
+fix: stop blocking legitimate subdomains
+docs: explain the reporting flow
 ```
 
 Commits pequeños y con sentido propio. Nada de `wip`, `cambios` o `arreglos varios` en `main`.
@@ -58,16 +58,17 @@ Commits pequeños y con sentido propio. Nada de `wip`, `cambios` o `arreglos var
 - Explica **qué** cambia, **por qué** y **cómo lo probaste**.
 - Se necesita **al menos 1 aprobación** de [`@proyecto-condor/aprobadores`](https://github.com/orgs/proyecto-condor/teams/aprobadores) (ver `CODEOWNERS`). El autor no cuenta. Única excepción: [@judare](https://github.com/judare), como mantenedor, puede integrar sin aprobación.
 - La CI debe estar en verde. Sin excepciones.
-- Se integra con **squash merge**; el título del PR queda como mensaje del commit, así que escríbelo en formato Conventional Commits.
+- Se integra con **squash merge**; el título del PR queda como mensaje del commit, así que escríbelo en inglés y en formato Conventional Commits.
 - Revisar es tan valioso como programar: si tienes tiempo, revisa el PR de alguien más.
 
 ### 5. Idioma
 
 | Qué | Idioma |
 |---|---|
-| Issues, PRs, documentación, commits | Español |
-| Comentarios en el código | Español |
-| Identificadores (variables, funciones, tipos, módulos) | Inglés |
+| Issues, descripción de PRs, documentación | Español |
+| Código, identificadores, comentarios, commits, ramas y títulos de PR | Inglés |
+
+Las reglas completas para escribir código (diseño, errores, pruebas, comentarios) están en [`CLAUDE.md`](CLAUDE.md). Aplican igual a personas y a agentes de IA.
 
 ---
 
