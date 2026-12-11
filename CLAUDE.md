@@ -16,9 +16,11 @@ Proyecto Cóndor ("un mundo sin fraude") blocks phishing sites and malware downl
 
 ## Language
 
-- Code, identifiers, file names, comments, commit messages, branch names and PR titles: **English**.
-- Docs (`README`, `docs/`), issues, PR descriptions and user-facing text: **neutral Spanish**.
-- When you touch a file with Spanish identifiers, translate them.
+See [ADR 0005](docs/adr/0005-english-for-code-and-docs.md).
+
+- **English**: code, identifiers, file names, comments, commits, branches, PR titles and descriptions, and every doc (`README`, `docs/`, ADRs, folder READMEs, this file).
+- **Neutral Spanish only for what end users read**: UI strings live in one strings file per platform layer, in neutral Spanish.
+- An existing Spanish doc or identifier is translated, whole, in the change that touches it.
 
 ## Design rules
 
@@ -97,3 +99,14 @@ packaging/                signed installers per OS (Windows MSI first)
 - Never intercept HTTPS and never install root certificates (ADR 0004).
 - Process name: `condor-desktop`.
 - Budget: < 20 MB RAM, < 1 % CPU idle, < 1 ms added latency per query.
+
+## Cóndor-wide rules
+
+From [ADR 0006](docs/adr/0006-condor-wide-working-rules.md); they apply in every Cóndor repo.
+
+- **Honest numbers.** Every number or claim shown comes from data with a source. No estimates or placeholders; if the real figure doesn't exist, show another true one or nothing.
+- **Defanged for people.** Malicious addresses in any human text are `hxxps://…[.]…`, never clickable.
+- **One look.** Brand kit in `condor-web/brands/`, visual language in `condor-web/DESIGN.md`. The logo is one SVG, no tile behind it; color only with meaning.
+- **See it before you hand it off.** Anything people see (every window, tray menu, notification and installer screen): render or screenshot it on phone and desktop, judge against `DESIGN.md`, fix, repeat. No help text, no decorative emoji, no exclamation marks.
+- **Named processes**: the service is `condor-desktop`; helpers get their own `condor-<role>`.
+- **Done**: `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test && cargo deny check`, plus the packaging step you touched.
