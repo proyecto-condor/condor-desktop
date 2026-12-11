@@ -1,8 +1,9 @@
 <p align="center">
-  <img src=".github/assets/logo.svg" width="132" alt="Logo de Proyecto Cóndor">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <img src=".github/assets/banner.png" width="830" alt="Proyecto Cóndor · condor-desktop: El escudo en tu computador">
+  </picture>
 </p>
-
-<h1 align="center">Proyecto Cóndor</h1>
 
 <p align="center">
   <b>Un mundo sin fraude.</b><br>
@@ -176,6 +177,6 @@ flowchart LR
 ---
 
 <p align="center">
-  <img src=".github/assets/logo.svg" width="36" alt=""><br>
+  <img src=".github/assets/logo.svg" width="96" alt="Cóndor"><br>
   <sub>Hecho en los Andes por personas que creen en <b>un mundo sin fraude</b>.</sub>
 </p>
