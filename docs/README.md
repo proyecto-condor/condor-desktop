@@ -1,9 +1,11 @@
-# Documentación de `condor-desktop`
+# `condor-desktop` documentation
 
-| Documento | Para qué |
+| Document | Purpose |
 |---|---|
-| [`architecture.md`](architecture.md) | Cómo está organizada la app de escritorio y por qué. Empieza aquí. |
-| [`specs/`](specs/) | Qué construimos: la especificación del primer alcance. |
-| [`adr/`](adr/) | Decisiones de arquitectura. |
+| [`architecture.md`](architecture.md) | How the desktop app is organized and why. Start here. |
+| [`specs/`](specs/) | What we build: the first-scope specification. |
+| [`adr/`](adr/) | Architecture decisions. |
 
-Regla: un cambio que modifica un concepto actualiza su documento **en el mismo PR**.
+Status as of 2026-12-13: design only. The architecture and the spec describe the planned app; no application code exists yet. See the [project status](../README.md#project-status).
+
+Rule: a change that modifies a concept updates its document **in the same PR**.
