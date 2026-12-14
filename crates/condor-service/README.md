@@ -1,8 +1,8 @@
 # `condor-service`
 
-El proceso que corre siempre (`process name: condor-desktop`).
+The process that always runs (`process name: condor-desktop`).
 
-- Arranca con el sistema como servicio (Windows), LaunchDaemon (macOS) o unidad systemd (Linux).
-- Arma las dependencias: el único crate que elige adaptadores concretos.
-- Programa `sync_list` y `flush_signals`.
-- Si algo falla al arrancar, deja el DNS del sistema como estaba: nunca deja al usuario sin internet.
+- Starts with the system as a service (Windows), LaunchDaemon (macOS) or systemd unit (Linux).
+- Wires the dependencies: the only crate that chooses concrete adapters.
+- Schedules `sync_list` and `flush_signals`.
+- If anything fails on startup, it leaves the system DNS as it was: it never leaves the user without internet.

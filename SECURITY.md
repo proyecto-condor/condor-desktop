@@ -1,67 +1,67 @@
-# Política de seguridad
+# Security policy
 
-Cóndor protege a personas que no saben de ciberseguridad. Una falla nuestra no solo nos afecta a nosotros: puede dejar expuesta a la gente que confía en la app. Por eso tomamos en serio cada reporte.
+Cóndor protects people who know nothing about cybersecurity. A failure on our side does not only affect us: it can expose the people who trust the app. That is why we take every report seriously.
 
-## 🔐 Cómo reportar una vulnerabilidad
+## 🔐 How to report a vulnerability
 
-**No abras un issue público, ni lo comentes en un PR o en redes.**
+**Do not open a public issue, or comment on it in a PR or on social media.**
 
-Repórtala en privado desde GitHub:
+Report it privately from GitHub:
 
-👉 **[Reportar una vulnerabilidad](https://github.com/proyecto-condor/condor-desktop/security/advisories/new)**
-(pestaña **Security** → **Report a vulnerability**)
+👉 **[Report a vulnerability](https://github.com/proyecto-condor/condor-desktop/security/advisories/new)**
+(**Security** tab → **Report a vulnerability**)
 
-Incluye, si puedes:
+Include, if you can:
 
-- Qué componente está afectado (app Android, iOS, escritorio, backend, base de datos).
-- Pasos para reproducirla y el impacto que imaginas.
-- Versión, commit o fecha en que la viste.
-- Una prueba de concepto mínima. **Sin malware real**: usa hashes `SHA-256` y URLs desactivadas (`hxxps://ejemplo[.]com`).
+- Which component is affected (Android app, iOS, desktop, backend, database).
+- Steps to reproduce it and the impact you imagine.
+- Version, commit or date when you saw it.
+- A minimal proof of concept. **No real malware**: use `SHA-256` hashes and defanged URLs (`hxxps://ejemplo[.]com`).
 
-## ⏱️ Qué puedes esperar
+## ⏱️ What you can expect
 
-| Etapa | Plazo |
+| Stage | Time frame |
 |---|---|
-| Confirmamos que recibimos tu reporte | 72 horas |
-| Evaluación inicial y severidad | 7 días |
-| Corrección de fallas críticas | Lo antes posible, máximo 30 días |
-| Divulgación pública coordinada | Hasta 90 días, acordada contigo |
+| We confirm we received your report | 72 hours |
+| Initial assessment and severity | 7 days |
+| Fix for critical flaws | As soon as possible, 30 days at most |
+| Coordinated public disclosure | Up to 90 days, agreed with you |
 
-Trabajamos en nuestro tiempo libre: si algo se demora, te lo diremos. Te mantendremos al tanto en el mismo reporte.
+We work in our spare time: if something takes longer, we will tell you. We will keep you updated in the same report.
 
-## 🎯 Lo que más nos importa
+## 🎯 What matters most to us
 
-Por la naturaleza del proyecto, estas fallas son de **máxima prioridad**:
+Given the nature of the project, these flaws are **top priority**:
 
-- **Fuga de privacidad**: cualquier forma de que el historial de navegación, las URLs visitadas o datos del usuario salgan del dispositivo.
-- **Envenenamiento de la lista**: lograr que Cóndor bloquee sitios legítimos o deje de bloquear sitios maliciosos.
-- **Actualizaciones falsas**: suplantar la lista de amenazas o un binario de la app.
-- **Escalada en el dispositivo**: usar los permisos de red de Cóndor (VPN local, filtro DNS, extensión de red) para algo distinto a bloquear amenazas.
-- **Abuso del sistema de denuncias**: usar Cóndor para enviar reportes falsos contra empresas, proveedores o autoridades.
-- **Compromiso de la infraestructura**: servidores, CI, llaves de firma o credenciales.
+- **Privacy leak**: any way for browsing history, visited URLs or user data to leave the device.
+- **List poisoning**: getting Cóndor to block legitimate sites or stop blocking malicious ones.
+- **Fake updates**: spoofing the threat list or an app binary.
+- **On-device escalation**: using Cóndor's network permissions (local VPN, DNS filter, network extension) for anything other than blocking threats.
+- **Abuse of the reporting system**: using Cóndor to send false reports against companies, providers or authorities.
+- **Infrastructure compromise**: servers, CI, signing keys or credentials.
 
-## ✅ Investigación de buena fe
+## ✅ Good-faith research
 
-Si investigas de buena fe y sigues esta política, no tomaremos acciones en tu contra y te agradeceremos públicamente (si quieres). A cambio te pedimos:
+If you research in good faith and follow this policy, we will not take action against you and we will thank you publicly (if you want). In return we ask you to:
 
-- No acceder, modificar ni borrar datos de otras personas.
-- No hacer ataques de denegación de servicio ni pruebas que degraden el servicio.
-- No usar ingeniería social contra el equipo, aliados o usuarios.
-- Probar solo contra tus propias cuentas, dispositivos o un entorno local.
-- Darnos un tiempo razonable para corregir antes de publicar.
+- Not access, modify or delete other people's data.
+- Not run denial-of-service attacks or tests that degrade the service.
+- Not use social engineering against the team, partners or users.
+- Test only against your own accounts, devices or a local environment.
+- Give us a reasonable time to fix before publishing.
 
-## ℹ️ Esto no es una vulnerabilidad de Cóndor
+## ℹ️ This is not a Cóndor vulnerability
 
-| Caso | Dónde va |
+| Case | Where it goes |
 |---|---|
-| Encontraste un **sitio de phishing** o una **descarga maliciosa** | [Issue público](https://github.com/proyecto-condor/condor-desktop/issues/new) con la URL desactivada |
-| Un **sitio legítimo** quedó bloqueado | Issue con la etiqueta `falso-positivo` |
-| Te **estafaron** | Denuncia ante la autoridad de tu país (en Colombia, la Fiscalía o el CAI Virtual de la Policía) y contacta a tu banco de inmediato |
+| You found a **phishing site** or a **malicious download** | [Public issue](https://github.com/proyecto-condor/condor-desktop/issues/new) with the URL defanged |
+| A **legitimate site** was blocked | Issue with the `falso-positivo` label |
+| You were **scammed** | Report to your country's authority (in Colombia, the Fiscalía or the Policía's CAI Virtual) and contact your bank immediately |
 
-## 🏅 Reconocimiento
+## 🏅 Recognition
 
-No tenemos programa de recompensas en dinero: nadie gana dinero con este proyecto. Sí reconocemos a quienes reportan de forma responsable en las notas de la versión que corrige la falla.
+We have no cash bounty program: nobody makes money from this project. We do credit those who report responsibly in the release notes of the version that fixes the flaw.
 
-## 📦 Versiones soportadas
+## 📦 Supported versions
 
-El proyecto está en etapa de diseño y aún no hay versiones publicadas. Mientras tanto, solo se da soporte a la rama `main`.
+The project is in the design stage and there are no published versions yet. Meanwhile, only the `main` branch is supported.

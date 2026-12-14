@@ -1,3 +1,3 @@
 # `packaging/macos`
 
-`.pkg` firmado y notarizado por Apple, con LaunchDaemon.
+`.pkg` signed and notarized by Apple, with a LaunchDaemon.

@@ -1,9 +1,9 @@
 # `packaging`
 
-Instaladores firmados por sistema operativo. Un instalador sin firma asusta al usuario y lo frenan los antivirus.
+Signed installers per operating system. An unsigned installer scares the user and gets stopped by antivirus products.
 
-| Carpeta | Qué va |
+| Folder | What goes here |
 |---|---|
-| [`windows/`](windows/) | MSI (WiX) que instala el servicio. Primera plataforma del primer alcance. |
-| [`macos/`](macos/) | `.pkg` firmado y notarizado + LaunchDaemon. |
-| [`linux/`](linux/) | `.deb` / `.rpm` con unidad systemd. |
+| [`windows/`](windows/) | MSI (WiX) that installs the service. First platform of the first scope. |
+| [`macos/`](macos/) | Signed and notarized `.pkg` + LaunchDaemon. |
+| [`linux/`](linux/) | `.deb` / `.rpm` with a systemd unit. |

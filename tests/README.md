@@ -1,8 +1,8 @@
 # `tests`
 
-Pruebas unitarias en cada crate. Aquí va lo que cruza crates:
+Unit tests live in each crate. What crosses crates goes here:
 
-| Carpeta | Qué va |
+| Folder | What goes here |
 |---|---|
-| [`fixtures/`](fixtures/) | Listas firmadas de prueba y consultas DNS grabadas (dominios `*.test`). |
-| [`e2e/`](e2e/) | Resolver real contra un servidor falso: consulta bloqueada, permitida y caída del upstream. |
+| [`fixtures/`](fixtures/) | Signed test lists and recorded DNS queries (`*.test` domains). |
+| [`e2e/`](e2e/) | Real resolver against a fake server: blocked query, allowed query and upstream down. |

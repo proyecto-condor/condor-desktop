@@ -1,8 +1,8 @@
 # `condor-resolver`
 
-Escucha en `127.0.0.1:53` (y `::1`), consulta `check_domain` del núcleo y:
+Listens on `127.0.0.1:53` (and `::1`), queries the core's `check_domain` and:
 
-- si está bloqueado: responde con la IP de la página de bloqueo local;
-- si no: reenvía al DNS que el sistema tenía antes y cachea según el TTL.
+- if it is blocked: answers with the IP of the local block page;
+- if not: forwards to the DNS the system had before and caches according to the TTL.
 
-Meta: latencia agregada < 1 ms por consulta.
+Goal: added latency < 1 ms per query.

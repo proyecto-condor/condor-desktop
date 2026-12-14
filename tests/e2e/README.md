@@ -1,3 +1,3 @@
 # `tests/e2e`
 
-Prueba el resolver de punta a punta sin tocar el DNS real del equipo que corre las pruebas.
+Tests the resolver end to end without touching the real DNS of the machine running the tests.

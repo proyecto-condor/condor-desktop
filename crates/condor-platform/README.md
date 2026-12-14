@@ -1,11 +1,11 @@
 # `condor-platform`
 
-Un trait `Platform` con lo que depende del sistema operativo, y un módulo por sistema:
+A `Platform` trait with everything that depends on the operating system, and one module per system:
 
-| Módulo | Qué implementa |
+| Module | What it implements |
 |---|---|
-| `windows/` | Cambiar el DNS de los adaptadores de red, servicio de Windows, detección de cambios de red. |
-| `macos/` | Cambiar el DNS (`networksetup` / SystemConfiguration), LaunchDaemon. |
-| `linux/` | `systemd-resolved` o `resolv.conf`, unidad systemd. |
+| `windows/` | Changing the DNS of network adapters, Windows service, network change detection. |
+| `macos/` | Changing the DNS (`networksetup` / SystemConfiguration), LaunchDaemon. |
+| `linux/` | `systemd-resolved` or `resolv.conf`, systemd unit. |
 
-Siempre guarda la configuración original y la restaura al desinstalar o detener el servicio.
+It always saves the original configuration and restores it on uninstall or when the service stops.

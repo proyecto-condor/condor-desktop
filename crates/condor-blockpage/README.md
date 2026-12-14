@@ -1,5 +1,5 @@
 # `condor-blockpage`
 
-Servidor HTTP local, solo en `127.0.0.1`, que muestra: "Cóndor bloqueó este sitio porque suplanta a {marca}". Sin JavaScript de terceros ni recursos externos.
+Local HTTP server, on `127.0.0.1` only, that shows: "Cóndor blocked this site because it impersonates {brand}". No third-party JavaScript or external resources.
 
-En HTTPS el navegador mostrará un error de certificado antes que la página: es esperado y no se intenta saltar (no instalamos certificados raíz).
+On HTTPS the browser will show a certificate error before the page: this is expected and we do not try to bypass it (we do not install root certificates).

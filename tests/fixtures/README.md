@@ -1,3 +1,3 @@
 # `tests/fixtures`
 
-Datos de prueba con dominios reservados. La llave de prueba nunca se usa en producción.
+Test data with reserved domains. The test key is never used in production.

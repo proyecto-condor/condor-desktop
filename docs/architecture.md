@@ -1,38 +1,38 @@
-# Arquitectura de `condor-desktop`
+# `condor-desktop` architecture
 
-Un servicio en Rust, sin ventanas, que se vuelve el DNS del computador: consulta al núcleo compartido de `condor-apps` y bloquea antes de que el navegador cargue nada ([ADR 0001](adr/0001-servicio-con-resolver-dns-local.md)).
+A windowless Rust service that becomes the computer's DNS: it queries the shared core of `condor-apps` and blocks before the browser loads anything ([ADR 0001](adr/0001-service-with-local-dns-resolver.md)).
 
-## Vista general
+## Overview
 
 ```mermaid
 flowchart LR
-    BROWSER[Navegadores y apps] -->|consulta DNS| RES[condor-resolver<br/>127.0.0.1:53]
-    RES --> CORE[Núcleo compartido<br/>condor-engine · condor-domain]
-    RES -->|permitido| UP[DNS original]
-    RES -->|bloqueado| BP[condor-blockpage<br/>127.0.0.1:80]
+    BROWSER[Browsers and apps] -->|DNS query| RES[condor-resolver<br/>127.0.0.1:53]
+    RES --> CORE[Shared core<br/>condor-engine · condor-domain]
+    RES -->|allowed| UP[Original DNS]
+    RES -->|blocked| BP[condor-blockpage<br/>127.0.0.1:80]
     SVC[condor-service] --> RES
     SVC --> PLAT[condor-platform<br/>Windows · macOS · Linux]
-    SVC -->|delta firmado / señales| BE[condor-backend]
+    SVC -->|signed delta / signals| BE[condor-backend]
 ```
 
 ## Crates
 
-| Crate | Responsabilidad |
+| Crate | Responsibility |
 |---|---|
-| `condor-service` | *Composition root*: arranca, arma dependencias, programa sincronización, restaura el DNS si algo falla. |
-| `condor-resolver` | Resolver DNS local con caché por TTL. |
-| `condor-platform` | Trait `Platform` + un módulo por sistema operativo (DNS del sistema, servicio, cambios de red). |
-| `condor-blockpage` | Página de bloqueo local. |
-| Núcleo (de `condor-apps`) | Reglas, casos de uso, protocolo DNS y adaptadores ([ADR 0002](adr/0002-nucleo-compartido-con-condor-apps.md)). |
+| `condor-service` | *Composition root*: starts up, wires dependencies, schedules sync, restores the DNS if anything fails. |
+| `condor-resolver` | Local DNS resolver with a TTL cache. |
+| `condor-platform` | `Platform` trait + one module per operating system (system DNS, service, network changes). |
+| `condor-blockpage` | Local block page. |
+| Core (from `condor-apps`) | Rules, use cases, DNS protocol and adapters ([ADR 0002](adr/0002-shared-core-with-condor-apps.md)). |
 
-## Reglas de oro
+## Golden rules
 
-- **Nunca dejar al usuario sin internet.** Si el resolver falla, `condor-service` restaura el DNS original.
-- **Nunca interceptar HTTPS** ni instalar certificados raíz ([ADR 0004](adr/0004-sin-certificados-raiz.md)).
-- **Privacidad:** igual que en móvil, solo salen señales `{ hash, hour }`.
+- **Never leave the user without internet.** If the resolver fails, `condor-service` restores the original DNS.
+- **Never intercept HTTPS** or install root certificates ([ADR 0004](adr/0004-no-root-certificates.md)).
+- **Privacy:** same as on mobile, only `{ hash, hour }` signals leave.
 
-## Navegadores con DNS propio
+## Browsers with their own DNS
 
-Algunos navegadores pueden usar DNS cifrado (DoH) y saltarse el DNS del sistema. Mitigación del primer alcance: responder el dominio canario `use-application-dns.net` (Firefox desactiva su DoH automático) y documentar la configuración de Chrome/Edge. Ver la spec.
+Some browsers may use encrypted DNS (DoH) and bypass the system DNS. First-scope mitigation: answer the canary domain `use-application-dns.net` (Firefox disables its automatic DoH) and document the Chrome/Edge configuration. See the spec.
 
-Las reglas para escribir código están en [`CLAUDE.md`](../CLAUDE.md).
+The rules for writing code are in [`CLAUDE.md`](../CLAUDE.md).

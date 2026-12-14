@@ -1,3 +1,3 @@
 # `packaging/linux`
 
-`.deb` y `.rpm` con unidad systemd.
+`.deb` and `.rpm` with a systemd unit.
