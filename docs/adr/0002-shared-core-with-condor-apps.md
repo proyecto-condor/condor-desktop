@@ -5,7 +5,7 @@
 
 ## Decision
 
-`condor-desktop` consumes `condor-domain`, `condor-engine`, `condor-dns` and `condor-adapters` from `condor-apps` as a git dependency pinned to a `core-vX.Y.Z` tag. Only what is specific to the computer lives here. See [ADR 0002 of condor-apps](https://github.com/proyecto-condor/condor-apps/blob/main/docs/adr/0002-nucleo-rust-compartido.md).
+`condor-desktop` consumes `condor-domain`, `condor-engine`, `condor-dns` and `condor-adapters` from `condor-apps` as a git dependency pinned to a `core-vX.Y.Z` tag. Only what is specific to the computer lives here. See [ADR 0002 of condor-apps](https://github.com/proyecto-condor/condor-apps/blob/main/docs/adr/0002-shared-rust-core.md).
 
 ## Consequences
 

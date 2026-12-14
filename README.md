@@ -38,7 +38,7 @@
 
 **Works today in this repo**
 
-- Written design: [architecture](docs/architecture.md), [spec 0001](docs/specs/0001-desktop-primer-alcance.md) (draft) and [ADRs 0001 to 0006](docs/adr/).
+- Written design: [architecture](docs/architecture.md), [spec 0001](docs/specs/0001-desktop-first-scope.md) (draft) and [ADRs 0001 to 0006](docs/adr/).
 - Placeholder folders with a purpose README each: [`crates/`](crates/), [`packaging/`](packaging/) and [`tests/`](tests/). They hold no code.
 - Contribution rules ([`CONTRIBUTING.md`](CONTRIBUTING.md), [`CLAUDE.md`](CLAUDE.md)) and the [security policy](SECURITY.md).
 - No CI workflow, no tests and no releases yet (there is nothing to build).
@@ -50,7 +50,7 @@
 - [#4](https://github.com/proyecto-condor/condor-desktop/issues/4) Local block page and e2e tests.
 - [#5](https://github.com/proyecto-condor/condor-desktop/issues/5) Signed MSI installer.
 
-**Not started / next.** The four issues above, in the order of the spec milestones M1 to M3 ([spec, section 5](docs/specs/0001-desktop-primer-alcance.md)). macOS and Linux (M4) come after the first scope ([ADR 0003](docs/adr/0003-windows-primero.md)). The ADRs 0001 to 0003 are still marked as proposals.
+**Not started / next.** The four issues above, in the order of the spec milestones M1 to M3 ([spec, section 5](docs/specs/0001-desktop-first-scope.md)). macOS and Linux (M4) come after the first scope ([ADR 0003](docs/adr/0003-windows-first.md)). The ADRs 0001 to 0003 are still marked as proposals.
 
 **Try it today:** not runnable yet. There is no binary, installer or build. To follow the work, read the [architecture](docs/architecture.md) and the open issues.
 
