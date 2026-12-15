@@ -34,12 +34,13 @@
 
 ## Project status
 
-**As of 2026-12-14:** Cóndor is in its first build phase: the open threat data is published and the shared Rust core, the backend and the website have code in progress. This repo, `condor-desktop`, has its first crate, the local DNS resolver; **there is no app to install yet.**
+**As of 2026-12-14:** Cóndor is in its first build phase: the open threat data is published and the shared Rust core, the backend and the website have code in progress. This repo, `condor-desktop`, has the local DNS resolver and the Windows service; **there is no app to install yet.**
 
 **Works today in this repo**
 
-- Written design: [architecture](docs/architecture.md), [spec 0001](docs/specs/0001-desktop-first-scope.md) (draft) and [ADRs 0001 to 0007](docs/adr/).
-- [`condor-resolver`](crates/condor-resolver/): local DNS that blocks listed names, forwards the rest to the previous DNS and caches the answers. It does not change the system's DNS yet.
+- Written design: [architecture](docs/architecture.md), [spec 0001](docs/specs/0001-desktop-first-scope.md) (draft) and [ADRs 0001 to 0008](docs/adr/).
+- [`condor-resolver`](crates/condor-resolver/): local DNS that blocks listed names, forwards the rest to the previous DNS and caches the answers. 
+- [`condor-service`](crates/condor-service/): the Windows service that points every adapter at the resolver and restores the DNS. No installer yet.
 - CI: format, lint and tests on Windows and macOS, dependency checks, plus secret and advisory scans.
 - Placeholder folders with a purpose README each for what is not written yet, under [`crates/`](crates/) and in [`packaging/`](packaging/).
 - Contribution rules ([`CONTRIBUTING.md`](CONTRIBUTING.md), [`CLAUDE.md`](CLAUDE.md)) and the [security policy](SECURITY.md).
@@ -54,7 +55,7 @@
 
 **Not started / next.** The four issues above, in the order of the spec milestones M1 to M3 ([spec, section 5](docs/specs/0001-desktop-first-scope.md)). macOS and Linux (M4) come after the first scope ([ADR 0003](docs/adr/0003-windows-first.md)). The ADRs 0001 to 0003 are still marked as proposals.
 
-**Try it today:** nothing to install yet. `cargo test` runs the resolver against a fake DNS on loopback.
+**Try it today:** nothing to install yet. `cargo test` runs the resolver against a fake DNS on loopback; the service is tried on CI.
 
 | Repo | State, from its GitHub | Details |
 |---|---|---|

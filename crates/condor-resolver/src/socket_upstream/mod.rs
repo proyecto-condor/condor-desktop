@@ -3,6 +3,7 @@ pub mod fake;
 use std::io::{self, Read, Write};
 use std::net::{Ipv4Addr, Ipv6Addr, SocketAddr, TcpStream, UdpSocket};
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{PoisonError, RwLock};
 use std::time::Duration;
 
 use crate::{Transport, Upstream};
@@ -14,26 +15,38 @@ const UDP_CAPACITY: usize = 4_096;
 /// Asks the original DNS servers until one answers, starting with the last that did, so a
 /// dead server is waited for once and not on every query.
 pub struct SocketUpstream {
-    servers: Vec<SocketAddr>,
+    servers: RwLock<Vec<SocketAddr>>,
     preferred: AtomicUsize,
 }
 
 impl SocketUpstream {
     pub fn new(servers: Vec<SocketAddr>) -> Self {
         Self {
-            servers,
+            servers: RwLock::new(servers),
             preferred: AtomicUsize::new(0),
         }
+    }
+
+    /// The computer moved to another network.
+    pub fn use_servers(&self, servers: Vec<SocketAddr>) {
+        *self.servers.write().unwrap_or_else(PoisonError::into_inner) = servers;
+        self.preferred.store(0, Ordering::Relaxed);
     }
 }
 
 impl Upstream for SocketUpstream {
     fn ask(&self, query: &[u8], transport: Transport) -> Option<Vec<u8>> {
-        let count = self.servers.len();
+        // A copy, so a change of network never waits for a server that is not answering.
+        let servers = self
+            .servers
+            .read()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone();
+        let count = servers.len();
         let first = self.preferred.load(Ordering::Relaxed);
         (0..count).find_map(|step| {
             let index = (first + step) % count;
-            let &server = self.servers.get(index)?;
+            let &server = servers.get(index)?;
             let answer = match transport {
                 Transport::Udp => over_udp(server, query),
                 Transport::Tcp => over_tcp(server, query),

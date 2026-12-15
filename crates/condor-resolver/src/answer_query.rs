@@ -23,6 +23,13 @@ pub trait Upstream {
     fn ask(&self, query: &[u8], transport: Transport) -> Option<Vec<u8>>;
 }
 
+/// So that whoever changes the servers can keep a hold of the upstream in use.
+impl<U: Upstream + ?Sized> Upstream for Arc<U> {
+    fn ask(&self, query: &[u8], transport: Transport) -> Option<Vec<u8>> {
+        (**self).ask(query, transport)
+    }
+}
+
 /// Answers one query, in two steps so that only the second one waits for the network.
 pub struct Answerer<C, U> {
     blocklist: Arc<Blocklist<C>>,
