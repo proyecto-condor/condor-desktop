@@ -2,33 +2,45 @@ pub mod fake;
 
 use std::io::{self, Read, Write};
 use std::net::{Ipv4Addr, Ipv6Addr, SocketAddr, TcpStream, UdpSocket};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use crate::{Transport, Upstream};
 
-const TIMEOUT: Duration = Duration::from_secs(3);
+const TIMEOUT: Duration = Duration::from_secs(2);
 /// The largest UDP payload a resolver is asked for in practice (EDNS).
 const UDP_CAPACITY: usize = 4_096;
 
-/// Asks the original DNS servers, in order, until one answers.
+/// Asks the original DNS servers until one answers, starting with the last that did, so a
+/// dead server is waited for once and not on every query.
 pub struct SocketUpstream {
     servers: Vec<SocketAddr>,
+    preferred: AtomicUsize,
 }
 
 impl SocketUpstream {
     pub fn new(servers: Vec<SocketAddr>) -> Self {
-        Self { servers }
+        Self {
+            servers,
+            preferred: AtomicUsize::new(0),
+        }
     }
 }
 
 impl Upstream for SocketUpstream {
     fn ask(&self, query: &[u8], transport: Transport) -> Option<Vec<u8>> {
-        self.servers.iter().find_map(|&server| {
+        let count = self.servers.len();
+        let first = self.preferred.load(Ordering::Relaxed);
+        (0..count).find_map(|step| {
+            let index = (first + step) % count;
+            let &server = self.servers.get(index)?;
             let answer = match transport {
                 Transport::Udp => over_udp(server, query),
                 Transport::Tcp => over_tcp(server, query),
             };
-            answer.ok().filter(|answer| answers(query, answer))
+            let answer = answer.ok().filter(|answer| answers(query, answer))?;
+            self.preferred.store(index, Ordering::Relaxed);
+            Some(answer)
         })
     }
 }
@@ -65,4 +77,37 @@ fn over_tcp(server: SocketAddr, query: &[u8]) -> io::Result<Vec<u8>> {
     let mut answer = vec![0; usize::from(u16::from_be_bytes(length))];
     stream.read_exact(&mut answer)?;
     Ok(answer)
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+
+    use std::thread;
+
+    use super::*;
+
+    #[test]
+    fn waits_for_a_silent_server_only_once() {
+        let silent = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let alive = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let servers = vec![silent.local_addr().unwrap(), alive.local_addr().unwrap()];
+        thread::spawn(move || {
+            let mut buffer = [0; 64];
+            while let Ok((length, client)) = alive.recv_from(&mut buffer) {
+                buffer[2] |= 0x80;
+                alive.send_to(&buffer[..length], client).unwrap();
+            }
+        });
+        let upstream = SocketUpstream::new(servers);
+        let query = [0, 7, 1, 0];
+
+        assert!(upstream.ask(&query, Transport::Udp).is_some());
+        assert!(upstream.ask(&query, Transport::Udp).is_some());
+
+        silent.set_nonblocking(true).unwrap();
+        let mut buffer = [0; 64];
+        assert!(silent.recv(&mut buffer).is_ok());
+        assert!(silent.recv(&mut buffer).is_err());
+    }
 }
