@@ -38,6 +38,13 @@ function Save-Screenshot([string]$browser, [string]$path, [string[]]$arguments) 
     Wait-Until "the screenshot of $browser" { Test-Path $png }
 }
 
+function Show-Dns([string]$moment) {
+    "DNS $($moment):"
+    Get-DnsClientServerAddress |
+        Where-Object { $_.ServerAddresses -and $_.InterfaceAlias -notlike 'Loopback*' } |
+        ForEach-Object { "  $($_.InterfaceAlias)  $($_.ServerAddresses -join ', ')" }
+}
+
 function Test-Internet {
     Clear-DnsClientCache
     [bool](Resolve-DnsName github.com -Type A -DnsOnly -ErrorAction SilentlyContinue)
@@ -47,6 +54,7 @@ New-Item -ItemType Directory -Force $folder, $shots | Out-Null
 Copy-Item "target\release\$name.exe" $program
 Copy-Item 'tests\fixtures\threat-list' $folder
 $before = Get-DnsState
+Show-Dns 'before installing'
 
 # The runner image already serves port 80; a home computer usually does not.
 Stop-Service W3SVC -ErrorAction SilentlyContinue
@@ -57,6 +65,7 @@ try {
     sc.exe failure $name reset= 86400 actions= restart/1000 | Out-Null
     Start-Service $name
     Wait-Until 'the adapters to use the resolver' { Test-Protected }
+    Show-Dns 'with the service running'
 
     $blocked = Resolve-DnsName pagos-banco.test -Type A -DnsOnly
     if ($blocked.IPAddress -ne '127.0.0.1') { throw "listed name not blocked: $($blocked.IPAddress)" }
@@ -100,6 +109,7 @@ try {
     $taken.Stop()
 
     Stop-Service $name
+    Show-Dns 'after stopping the service'
     if ((Get-DnsState) -ne $before) { throw "DNS not restored:`n$(Get-DnsState)`nwas:`n$before" }
     if (-not (Test-Internet)) { throw 'no internet after stopping' }
     'service: blocks, forwards, survives being killed and restores the DNS'
