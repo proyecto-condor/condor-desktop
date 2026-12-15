@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["crates/condor-resolver"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/proyecto-condor/condor-desktop"
+publish = false
+
+# The shared core (ADR 0002). Pinned to a commit: condor-apps has no `core-vX.Y.Z` tag yet.
+[workspace.dependencies]
+condor-adapters = { git = "https://github.com/proyecto-condor/condor-apps", rev = "a620d910be591fd49201b843a6415247c9a9fab9", version = "0.1.0" }
+condor-dns = { git = "https://github.com/proyecto-condor/condor-apps", rev = "a620d910be591fd49201b843a6415247c9a9fab9", version = "0.1.0" }
+condor-engine = { git = "https://github.com/proyecto-condor/condor-apps", rev = "a620d910be591fd49201b843a6415247c9a9fab9", version = "0.1.0" }
+thiserror = "2"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

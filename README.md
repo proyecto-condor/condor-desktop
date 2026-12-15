@@ -34,16 +34,18 @@
 
 ## Project status
 
-**As of 2026-12-13:** Cóndor is in its first build phase: the open threat data is published and the shared Rust core, the backend and the website have code in progress. This repo, `condor-desktop`, is still in the **design stage: specification, architecture and ADRs only, no application code yet.**
+**As of 2026-12-14:** Cóndor is in its first build phase: the open threat data is published and the shared Rust core, the backend and the website have code in progress. This repo, `condor-desktop`, has its first crate, the local DNS resolver; **there is no app to install yet.**
 
 **Works today in this repo**
 
-- Written design: [architecture](docs/architecture.md), [spec 0001](docs/specs/0001-desktop-first-scope.md) (draft) and [ADRs 0001 to 0006](docs/adr/).
-- Placeholder folders with a purpose README each: [`crates/`](crates/), [`packaging/`](packaging/) and [`tests/`](tests/). They hold no code.
+- Written design: [architecture](docs/architecture.md), [spec 0001](docs/specs/0001-desktop-first-scope.md) (draft) and [ADRs 0001 to 0007](docs/adr/).
+- [`condor-resolver`](crates/condor-resolver/): local DNS that blocks listed names, forwards the rest to the previous DNS and caches the answers. It does not change the system's DNS yet.
+- CI: format, lint, tests and dependency checks on Windows, plus secret and advisory scans.
+- Placeholder folders with a purpose README each for what is not written yet, under [`crates/`](crates/) and in [`packaging/`](packaging/).
 - Contribution rules ([`CONTRIBUTING.md`](CONTRIBUTING.md), [`CLAUDE.md`](CLAUDE.md)) and the [security policy](SECURITY.md).
-- No CI workflow, no tests and no releases yet (there is nothing to build).
+- No releases yet.
 
-**In progress.** Nothing is being implemented yet. The four open issues are specified and waiting for work:
+**In progress.** The four open issues:
 
 - [#2](https://github.com/proyecto-condor/condor-desktop/issues/2) `condor-resolver`: local DNS with the shared core.
 - [#3](https://github.com/proyecto-condor/condor-desktop/issues/3) `condor-service` and `condor-platform::windows`.
@@ -52,7 +54,7 @@
 
 **Not started / next.** The four issues above, in the order of the spec milestones M1 to M3 ([spec, section 5](docs/specs/0001-desktop-first-scope.md)). macOS and Linux (M4) come after the first scope ([ADR 0003](docs/adr/0003-windows-first.md)). The ADRs 0001 to 0003 are still marked as proposals.
 
-**Try it today:** not runnable yet. There is no binary, installer or build. To follow the work, read the [architecture](docs/architecture.md) and the open issues.
+**Try it today:** nothing to install yet. `cargo test` runs the resolver against a fake DNS on loopback.
 
 | Repo | State, from its GitHub | Details |
 |---|---|---|
