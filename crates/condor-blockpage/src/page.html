@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center;
+    padding: 24px; box-sizing: border-box; text-align: center; background: #fff; color: #1d1d1f;
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .shield { width: 88px; height: 88px; }
+  h1 { margin: 20px 0 0; font-size: 34px; letter-spacing: -0.03em; }
+  .site { margin: 10px 0 0; font: 17px ui-monospace, Consolas, monospace; color: #d70015;
+    overflow-wrap: anywhere; user-select: none; }
+  p { margin: 12px 0 0; font-size: 17px; line-height: 1.45; color: #6e6e73; }
+  footer { margin-top: 40px; }
+  footer svg { width: 96px; height: auto; }
+</style>
+<svg class="shield" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2.5 4.5 5.2v6c0 4.8 3.2 8.6 7.5 10.3 4.3-1.7 7.5-5.5 7.5-10.3v-6Z" fill="#ff3b30"/>
+  <path d="m9 9 6 6M15 9l-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+<h1>{title}</h1>
+{site}
+<p>{line}</p>
+<footer role="img" aria-label="Cóndor">{logo}</footer>
+</html>

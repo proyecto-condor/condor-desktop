@@ -1,0 +1,18 @@
+[package]
+name = "condor-blockpage"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+condor-engine = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "block_page"
+path = "../../tests/e2e/block_page.rs"

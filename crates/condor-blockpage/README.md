@@ -1,5 +1,9 @@
 # `condor-blockpage`
 
-Local HTTP server, on `127.0.0.1` only, that shows: "Cóndor blocked this site because it impersonates {brand}". No third-party JavaScript or external resources.
+The page a blocked site shows (DE-5), served over HTTP on `127.0.0.1` and `[::1]` only:
 
-On HTTPS the browser will show a certificate error before the page: this is expected and we do not try to bypass it (we do not install root certificates).
+> Sitio bloqueado · `pagos-banco[.]test` · Cóndor lo detuvo antes de que abriera.
+
+The words are the phone's notification's; the address is defanged by the core. No scripts and nothing from outside. It does not name the impersonated brand: the list carries hashes only.
+
+On HTTPS the browser shows its own error instead, and we do not try to get around it (no root certificates, [ADR 0004](../../docs/adr/0004-no-root-certificates.md)). If port 80 is taken, sites are still blocked, without the page.

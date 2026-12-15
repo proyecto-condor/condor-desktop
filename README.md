@@ -41,6 +41,7 @@
 - Written design: [architecture](docs/architecture.md), [spec 0001](docs/specs/0001-desktop-first-scope.md) (draft) and [ADRs 0001 to 0008](docs/adr/).
 - [`condor-resolver`](crates/condor-resolver/): local DNS that blocks listed names, forwards the rest to the previous DNS and caches the answers. 
 - [`condor-service`](crates/condor-service/): the Windows service that points every adapter at the resolver and restores the DNS. No installer yet.
+- [`condor-blockpage`](crates/condor-blockpage/): the page a blocked site shows over HTTP.
 - CI: format, lint and tests on Windows and macOS, dependency checks, plus secret and advisory scans.
 - Placeholder folders with a purpose README each for what is not written yet, under [`crates/`](crates/) and in [`packaging/`](packaging/).
 - Contribution rules ([`CONTRIBUTING.md`](CONTRIBUTING.md), [`CLAUDE.md`](CLAUDE.md)) and the [security policy](SECURITY.md).
