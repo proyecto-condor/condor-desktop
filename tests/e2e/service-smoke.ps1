@@ -48,6 +48,9 @@ Copy-Item "target\release\$name.exe" $program
 Copy-Item 'tests\fixtures\threat-list' $folder
 $before = Get-DnsState
 
+# The runner image already serves port 80; a home computer usually does not.
+Stop-Service W3SVC -ErrorAction SilentlyContinue
+
 try {
     # What the installer will do (DE-1, and restart on failure).
     sc.exe create $name binPath= $program start= auto | Out-Null
@@ -84,6 +87,17 @@ try {
 
     Stop-Process -Id $process.Id -Force
     Wait-Until 'the service to come back' { (Get-Process $name -ErrorAction SilentlyContinue) -and (Test-Internet) }
+
+    # With port 80 taken there is no page, and a blocked site goes nowhere.
+    Stop-Service $name
+    $taken = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 80)
+    $taken.Start()
+    Start-Service $name
+    Wait-Until 'the adapters to use the resolver again' { Test-Protected }
+    Clear-DnsClientCache
+    $blocked = Resolve-DnsName pagos-banco.test -Type A -DnsOnly
+    if ($blocked.IPAddress -ne '0.0.0.0') { throw "sent to another server: $($blocked.IPAddress)" }
+    $taken.Stop()
 
     Stop-Service $name
     if ((Get-DnsState) -ne $before) { throw "DNS not restored:`n$(Get-DnsState)`nwas:`n$before" }

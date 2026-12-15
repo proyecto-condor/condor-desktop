@@ -103,10 +103,13 @@ fn serve(signals: Sender<Signal>, received: Receiver<Signal>) {
 
     let blocklist = Arc::new(Blocklist::new(SystemClock));
     let upstream = Arc::new(SocketUpstream::new(vec![]));
-    let answerer = Answerer::new(blocklist.clone(), upstream.clone(), BlockPage::default());
-    // Blocking does not depend on the page: with port 80 taken, the browser shows an error.
+    // Blocking does not depend on the page: with port 80 taken, the site just does not open.
     let page = BlockPageServer::start(&loopback(HTTP_PORT));
     let page = page.map_err(|error| log.note(error)).ok();
+    let blocked_to = page
+        .as_ref()
+        .map_or(BlockPage::NOWHERE, |_| BlockPage::default());
+    let answerer = Answerer::new(blocklist.clone(), upstream.clone(), blocked_to);
     // Without the resolver the computer must not be left pointing at it.
     let server = match Server::start(&loopback(DNS_PORT), answerer) {
         Ok(server) => server,

@@ -24,6 +24,15 @@ impl Default for BlockPage {
     }
 }
 
+impl BlockPage {
+    /// For when there is no page: an address nothing answers on, so a blocked site never shows
+    /// whatever else listens on this computer.
+    pub const NOWHERE: Self = Self {
+        v4: Ipv4Addr::UNSPECIFIED,
+        v6: Ipv6Addr::UNSPECIFIED,
+    };
+}
+
 pub(crate) fn is_doh_canary(name: &str) -> bool {
     name.eq_ignore_ascii_case(DOH_CANARY)
 }
