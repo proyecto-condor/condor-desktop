@@ -27,6 +27,13 @@ function Test-Protected {
         Where-Object { $_.ServerAddresses -contains '127.0.0.1' -and $_.InterfaceAlias -notlike 'Loopback*' })
 }
 
+function Show-Dns([string]$moment) {
+    "DNS $($moment):"
+    Get-DnsClientServerAddress |
+        Where-Object { $_.ServerAddresses -and $_.InterfaceAlias -notlike 'Loopback*' } |
+        ForEach-Object { "  $($_.InterfaceAlias)  $($_.ServerAddresses -join ', ')" }
+}
+
 function Test-Internet {
     Clear-DnsClientCache
     [bool](Resolve-DnsName github.com -Type A -DnsOnly -ErrorAction SilentlyContinue)
@@ -36,6 +43,7 @@ New-Item -ItemType Directory -Force $folder | Out-Null
 Copy-Item "target\release\$name.exe" $program
 Copy-Item 'tests\fixtures\threat-list' $folder
 $before = Get-DnsState
+Show-Dns 'before installing'
 
 try {
     # What the installer will do (DE-1, and restart on failure).
@@ -43,6 +51,7 @@ try {
     sc.exe failure $name reset= 86400 actions= restart/1000 | Out-Null
     Start-Service $name
     Wait-Until 'the adapters to use the resolver' { Test-Protected }
+    Show-Dns 'with the service running'
 
     $blocked = Resolve-DnsName pagos-banco.test -Type A -DnsOnly
     if ($blocked.IPAddress -ne '127.0.0.1') { throw "listed name not blocked: $($blocked.IPAddress)" }
@@ -63,6 +72,7 @@ try {
     Wait-Until 'the service to come back' { (Get-Process $name -ErrorAction SilentlyContinue) -and (Test-Internet) }
 
     Stop-Service $name
+    Show-Dns 'after stopping the service'
     if ((Get-DnsState) -ne $before) { throw "DNS not restored:`n$(Get-DnsState)`nwas:`n$before" }
     if (-not (Test-Internet)) { throw 'no internet after stopping' }
     'service: blocks, forwards, survives being killed and restores the DNS'
