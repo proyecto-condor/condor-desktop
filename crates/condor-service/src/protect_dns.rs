@@ -148,6 +148,18 @@ mod tests {
     }
 
     #[test]
+    fn never_forwards_to_itself() {
+        let mut local = adapter(DnsSetting::Automatic, ROUTER);
+        local.leased.insert(0, Family::V4.loopback());
+        let platform = FakePlatform::new(vec![local]);
+        let (mut store, told) = (MemoryOriginalDns::default(), Told::default());
+
+        protect_dns(&platform, &mut store, &told).unwrap();
+
+        assert_eq!(*told.0.borrow(), [IpAddr::from(ROUTER)]);
+    }
+
+    #[test]
     fn follows_the_network_to_its_new_server() {
         let platform = FakePlatform::new(vec![adapter(DnsSetting::Automatic, ROUTER)]);
         let (mut store, told) = (MemoryOriginalDns::default(), Told::default());
