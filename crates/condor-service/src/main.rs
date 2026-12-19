@@ -21,6 +21,7 @@ use condor_adapters::file_list_source::FileListSource;
 use condor_adapters::file_list_store::FileListStore;
 use condor_adapters::local_signal_sink::LocalSignalSink;
 use condor_adapters::system_clock::SystemClock;
+use condor_blockpage::BlockPageServer;
 use condor_platform::{CurrentPlatform, Family, Signal, data_folder, host, watch_network};
 use condor_resolver::socket_upstream::SocketUpstream;
 use condor_resolver::{Answerer, BlockPage, Blocklist, Server};
@@ -34,6 +35,7 @@ use crate::restore_dns::restore_dns;
 
 const NAME: &str = "condor-desktop";
 const DNS_PORT: u16 = 53;
+const HTTP_PORT: u16 = 80;
 const SYNC_EVERY: Duration = Duration::from_secs(6 * 60 * 60);
 /// The list shipped beside the program. `condor-backend` does not distribute signed lists yet.
 const SHIPPED_LIST: &str = "threat-list";
@@ -72,6 +74,10 @@ fn restore() -> bool {
         .is_ok_and(|folder| restore_dns(&CurrentPlatform, &mut saved_dns(&folder)) == Ok(0))
 }
 
+fn loopback(port: u16) -> [SocketAddr; 2] {
+    [Family::V4, Family::V6].map(|family| (family.loopback(), port).into())
+}
+
 fn shipped_list() -> PathBuf {
     let program = env::current_exe().unwrap_or_default();
     program.with_file_name(SHIPPED_LIST)
@@ -97,10 +103,15 @@ fn serve(signals: Sender<Signal>, received: Receiver<Signal>) {
 
     let blocklist = Arc::new(Blocklist::new(SystemClock));
     let upstream = Arc::new(SocketUpstream::new(vec![]));
-    let answerer = Answerer::new(blocklist.clone(), upstream.clone(), BlockPage::default());
-    let addresses = [Family::V4, Family::V6].map(|family| (family.loopback(), DNS_PORT).into());
+    // Blocking does not depend on the page: with port 80 taken, the site just does not open.
+    let page = BlockPageServer::start(&loopback(HTTP_PORT));
+    let page = page.map_err(|error| log.note(error)).ok();
+    let blocked_to = page
+        .as_ref()
+        .map_or(BlockPage::NOWHERE, |_| BlockPage::default());
+    let answerer = Answerer::new(blocklist.clone(), upstream.clone(), blocked_to);
     // Without the resolver the computer must not be left pointing at it.
-    let server = match Server::start(&addresses, answerer) {
+    let server = match Server::start(&loopback(DNS_PORT), answerer) {
         Ok(server) => server,
         Err(error) => {
             log.note(error);
@@ -149,4 +160,5 @@ fn serve(signals: Sender<Signal>, received: Receiver<Signal>) {
     restore(&mut originals);
     drop(watch);
     drop(server);
+    drop(page);
 }

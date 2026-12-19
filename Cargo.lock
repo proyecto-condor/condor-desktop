@@ -100,6 +100,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "condor-blockpage"
+version = "0.1.0"
+dependencies = [
+ "condor-engine",
+ "thiserror",
+]
+
+[[package]]
 name = "condor-dns"
 version = "0.1.0"
 source = "git+https://github.com/proyecto-condor/condor-apps?rev=a620d910be591fd49201b843a6415247c9a9fab9#a620d910be591fd49201b843a6415247c9a9fab9"
@@ -152,6 +160,7 @@ name = "condor-service"
 version = "0.1.0"
 dependencies = [
  "condor-adapters",
+ "condor-blockpage",
  "condor-engine",
  "condor-platform",
  "condor-resolver",

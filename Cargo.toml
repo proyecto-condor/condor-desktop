@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
+    "crates/condor-blockpage",
     "crates/condor-platform",
     "crates/condor-resolver",
     "crates/condor-service",
@@ -20,6 +21,7 @@ condor-engine = { git = "https://github.com/proyecto-condor/condor-apps", rev = 
 netwatcher = "0.8"
 windows-service = "0.8"
 winreg = "0.56"
+condor-blockpage = { path = "crates/condor-blockpage" }
 condor-platform = { path = "crates/condor-platform" }
 condor-resolver = { path = "crates/condor-resolver" }
 thiserror = "2"
