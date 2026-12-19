@@ -36,6 +36,12 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
+      # The real service on a disposable machine: DE-3, DE-4 and DE-9.
+      - if: runner.os == 'Windows'
+        run: cargo build --release --locked
+      - if: runner.os == 'Windows'
+        run: tests/e2e/service-smoke.ps1
+        shell: pwsh
 
   deny:
     name: cargo deny

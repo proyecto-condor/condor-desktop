@@ -11,3 +11,4 @@ Read them before touching their area. To propose one, copy the [template](0000-t
 | [0005](0005-english-for-code-and-docs.md) | English for code and docs, Spanish only for what people read | Accepted |
 | [0006](0006-condor-wide-working-rules.md) | Cóndor-wide working rules | Accepted |
 | [0007](0007-resolver-threads-tcp-and-cache.md) | Resolver: standard threads, UDP and TCP, a small cache | Proposed |
+| [0008](0008-service-changes-dns-without-unsafe.md) | Windows service: registry to read, `netsh` to change, events to react | Proposed |
