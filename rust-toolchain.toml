@@ -1,0 +1,4 @@
+[toolchain]
+# Pinned so a new Rust release cannot add clippy lints that fail unrelated PRs. Bump it in its own PR.
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]

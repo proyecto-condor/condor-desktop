@@ -10,3 +10,4 @@ Read them before touching their area. To propose one, copy the [template](0000-t
 | [0004](0004-no-root-certificates.md) | Do not intercept HTTPS or install root certificates | Accepted |
 | [0005](0005-english-for-code-and-docs.md) | English for code and docs, Spanish only for what people read | Accepted |
 | [0006](0006-condor-wide-working-rules.md) | Cóndor-wide working rules | Accepted |
+| [0007](0007-resolver-threads-tcp-and-cache.md) | Resolver: standard threads, UDP and TCP, a small cache | Proposed |
