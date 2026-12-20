@@ -1,32 +1,13 @@
 # Installs the real service and changes the DNS of this machine. For disposable CI runners:
 # never run it on a computer someone uses.
 $ErrorActionPreference = 'Stop'
-if (-not $env:CI) { throw 'refusing to change the DNS outside CI' }
+. "$PSScriptRoot\dns.ps1"
 
 $name = 'condor-desktop'
 $folder = Join-Path $env:RUNNER_TEMP $name
 $program = Join-Path $folder "$name.exe"
 $data = Join-Path $env:ProgramData 'Condor'
 $shots = Join-Path $env:RUNNER_TEMP 'block-page'
-
-function Get-DnsState {
-    Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip*\Parameters\Interfaces\*' |
-        ForEach-Object { "$($_.Name)=$((Get-ItemProperty $_.PSPath).NameServer)" } |
-        Sort-Object | Out-String
-}
-
-function Wait-Until([string]$what, [scriptblock]$condition) {
-    foreach ($attempt in 1..60) {
-        if (& $condition) { return }
-        Start-Sleep -Milliseconds 500
-    }
-    throw "timed out waiting for $what"
-}
-
-function Test-Protected {
-    [bool](Get-DnsClientServerAddress -AddressFamily IPv4 |
-        Where-Object { $_.ServerAddresses -contains '127.0.0.1' -and $_.InterfaceAlias -notlike 'Loopback*' })
-}
 
 # Headless, so what each browser draws for the blocked site can be looked at (spec §4.1).
 function Save-Screenshot([string]$browser, [string]$path, [string[]]$arguments) {
@@ -45,11 +26,6 @@ function Show-Dns([string]$moment) {
         ForEach-Object { "  $($_.InterfaceAlias)  $($_.ServerAddresses -join ', ')" }
 }
 
-function Test-Internet {
-    Clear-DnsClientCache
-    [bool](Resolve-DnsName github.com -Type A -DnsOnly -ErrorAction SilentlyContinue)
-}
-
 New-Item -ItemType Directory -Force $folder, $shots | Out-Null
 Copy-Item "target\release\$name.exe" $program
 Copy-Item 'tests\fixtures\threat-list' $folder
@@ -60,7 +36,7 @@ Show-Dns 'before installing'
 Stop-Service W3SVC -ErrorAction SilentlyContinue
 
 try {
-    # What the installer will do (DE-1, and restart on failure).
+    # By hand here, to test the service apart from the installer.
     sc.exe create $name binPath= $program start= auto | Out-Null
     sc.exe failure $name reset= 86400 actions= restart/1000 | Out-Null
     Start-Service $name

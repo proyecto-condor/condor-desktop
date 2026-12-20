@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What people read in the installer and in the system's lists. -->
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="es-ES" Codepage="1252">
+  <String Id="Product" Value="Cóndor" />
+  <String Id="Manufacturer" Value="Proyecto Cóndor" />
+  <String Id="Service" Value="Bloquea sitios de phishing y descargas de virus." />
+  <String Id="Downgrade" Value="Ya hay una versión más reciente de Cóndor." />
+</WixLocalization>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DE-8. Built by build.ps1; what it does is in README.md. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package Name="!(loc.Product)" Manufacturer="!(loc.Manufacturer)" Version="$(Version)"
+           UpgradeCode="7E0D6E0B-3C58-4B8E-9C1F-2B7A6D5E41C9" Language="3082" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="!(loc.Downgrade)" />
+    <MediaTemplate EmbedCab="yes" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Condor" />
+    </StandardDirectory>
+
+    <Feature Id="Condor">
+      <Component Directory="INSTALLFOLDER">
+        <File Id="Program" Source="$(Program)" Name="condor-desktop.exe" KeyPath="yes" />
+        <ServiceInstall Name="condor-desktop" DisplayName="!(loc.Product)" Description="!(loc.Service)"
+                        Type="ownProcess" Start="auto" ErrorControl="normal">
+          <!-- A killed resolver would leave the computer without DNS until it came back. -->
+          <util:ServiceConfig FirstFailureActionType="restart" SecondFailureActionType="restart"
+                              ThirdFailureActionType="restart" RestartServiceDelayInSeconds="1"
+                              ResetPeriodInDays="1" />
+        </ServiceInstall>
+        <ServiceControl Name="condor-desktop" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Id="ThreatList" Source="$(ThreatList)" Name="threat-list" />
+      </Component>
+    </Feature>
+
+    <!-- The service restores the DNS saved in its data folder as SYSTEM, and by default any user
+         can create that folder first. So a first install starts it over, and only SYSTEM and
+         Administrators can write to it. -->
+    <SetProperty Id="ClearData" Before="ClearData" Sequence="execute"
+                 Value="&quot;[System64Folder]cmd.exe&quot; /d /c if exist &quot;[CommonAppDataFolder]Condor&quot; rmdir /s /q &quot;[CommonAppDataFolder]Condor&quot;" />
+    <CustomAction Id="ClearData" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" />
+    <SetProperty Id="CreateData" Before="CreateData" Sequence="execute"
+                 Value="&quot;[System64Folder]cmd.exe&quot; /d /c if not exist &quot;[CommonAppDataFolder]Condor&quot; mkdir &quot;[CommonAppDataFolder]Condor&quot;" />
+    <CustomAction Id="CreateData" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" />
+    <!-- SIDs, since the group names change with the language of Windows. -->
+    <SetProperty Id="OwnData" Before="OwnData" Sequence="execute"
+                 Value="&quot;[System64Folder]icacls.exe&quot; &quot;[CommonAppDataFolder]Condor&quot; /setowner *S-1-5-32-544 /t /l" />
+    <CustomAction Id="OwnData" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" />
+    <SetProperty Id="LockData" Before="LockData" Sequence="execute"
+                 Value="&quot;[System64Folder]icacls.exe&quot; &quot;[CommonAppDataFolder]Condor&quot; /inheritance:r /grant:r *S-1-5-18:(OI)(CI)F *S-1-5-32-544:(OI)(CI)F" />
+    <CustomAction Id="LockData" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" />
+
+    <!-- The folder goes only if every adapter got its DNS back: it is the only record of it. -->
+    <SetProperty Id="GiveBackDns" Before="GiveBackDns" Sequence="execute"
+                 Value="&quot;[System64Folder]cmd.exe&quot; /d /s /c &quot;&quot;[INSTALLFOLDER]condor-desktop.exe&quot; restore-dns &amp;&amp; rmdir /s /q &quot;[CommonAppDataFolder]Condor&quot;&quot;" />
+    <CustomAction Id="GiveBackDns" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="GiveBackDns" After="StopServices" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="ClearData" After="InstallFiles" Condition="NOT Installed AND NOT WIX_UPGRADE_DETECTED" />
+      <Custom Action="CreateData" After="ClearData" Condition="NOT REMOVE=&quot;ALL&quot;" />
+      <Custom Action="OwnData" After="CreateData" Condition="NOT REMOVE=&quot;ALL&quot;" />
+      <Custom Action="LockData" After="OwnData" Condition="NOT REMOVE=&quot;ALL&quot;" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>
